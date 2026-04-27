@@ -1,0 +1,293 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .grad-wrap {
+    min-height: 520px;
+    background: linear-gradient(160deg, #1a0a2e 0%, #0d1a3a 50%, #0a2a1a 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px 32px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: var(--op, 0.8); transform: scale(1); }
+  }
+
+  .cap-icon {
+    font-size: 52px;
+    margin-bottom: 8px;
+    animation: float 3s ease-in-out infinite;
+    display: block;
+    text-align: center;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .school-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,220,100,0.8);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .grad-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 40px rgba(200,160,255,0.4);
+  }
+
+  .grad-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    margin-bottom: 36px;
+    letter-spacing: 0.5px;
+  }
+
+  .tiles {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .tile {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+    min-width: 76px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+    border-radius: 14px;
+  }
+
+  .tile-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    display: block;
+    min-width: 2ch;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .tile-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,220,100,0.75);
+    display: block;
+    margin-top: 6px;
+  }
+
+  .date-badge {
+    background: rgba(255,220,100,0.12);
+    border: 0.5px solid rgba(255,220,100,0.3);
+    border-radius: 100px;
+    padding: 7px 20px;
+    font-size: 13px;
+    color: rgba(255,220,100,0.9);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .share-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .share-btn {
+    background: rgba(255,255,255,0.1);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+  }
+
+  .share-btn:hover {
+    background: rgba(255,255,255,0.18);
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(560px) rotate(720deg); opacity: 0; }
+  }
+
+  .already-done {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+</style>
+
+<div class="grad-wrap" id="main">
+  <div class="stars" id="starfield"></div>
+
+  <span class="cap-icon">🎓</span>
+  <div class="school-name">Los Alamitos High School</div>
+  <div class="grad-name">Maddie</div>
+  <div class="grad-sub">Class of 2026 &mdash; Graduation Countdown</div>
+
+  <div class="date-badge" id="date-badge">June 4, 2026</div>
+
+  <div class="tiles" id="tiles">
+    <div class="tile">
+      <span class="tile-num" id="t-days">--</span>
+      <span class="tile-label">Days</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num" id="t-hours">--</span>
+      <span class="tile-label">Hours</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num" id="t-mins">--</span>
+      <span class="tile-label">Minutes</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num" id="t-secs">--</span>
+      <span class="tile-label">Seconds</span>
+    </div>
+  </div>
+
+  <div class="share-bar">
+    <button class="share-btn" onclick="launchConfetti()">🎉 Celebrate</button>
+    <button class="share-btn" onclick="copyLink()">📋 Copy countdown</button>
+  </div>
+
+  <div id="copy-msg" style="font-size:11px;color:rgba(255,220,100,0.8);margin-top:10px;min-height:16px;text-align:center;"></div>
+</div>
+
+<div id="confetti-layer" style="position:fixed;inset:0;pointer-events:none;z-index:9999;"></div>
+
+<script>
+  const grad = new Date('2026-06-04T10:00:00');
+  const colors = ['#FFD700','#FF6B9D','#7EC8E3','#A8E6CF','#FFB347','#DDA0DD'];
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    const now = new Date();
+    const diff = grad - now;
+    if(diff <= 0){
+      document.getElementById('tiles').innerHTML = '<div class="already-done">She did it! 🎉</div>';
+      return;
+    }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('t-days').textContent = d;
+    document.getElementById('t-hours').textContent = pad(h);
+    document.getElementById('t-mins').textContent = pad(m);
+    document.getElementById('t-secs').textContent = pad(s);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  function makeStars(){
+    const sf = document.getElementById('starfield');
+    for(let i=0;i<60;i++){
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random()*2+1;
+      s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--op:${0.4+Math.random()*0.6};animation-delay:${Math.random()*4}s`;
+      sf.appendChild(s);
+    }
+  }
+  makeStars();
+
+  function launchConfetti(){
+    const layer = document.getElementById('confetti-layer');
+    for(let i=0;i<60;i++){
+      setTimeout(()=>{
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.cssText = `left:${10+Math.random()*80}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation:confetti-fall ${1.5+Math.random()*2}s ease-in forwards;animation-delay:${Math.random()*0.5}s`;
+        layer.appendChild(c);
+        setTimeout(()=>c.remove(), 4000);
+      }, i*30);
+    }
+  }
+
+  launchConfetti();
+
+  function copyLink(){
+    const text = 'Maddie graduates from Los Alamitos High School on June 4, 2026! 🎓';
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(text).then(()=>{
+        const m = document.getElementById('copy-msg');
+        m.textContent = '✓ Copied to clipboard!';
+        setTimeout(()=>m.textContent='',2500);
+      });
+    }
+  }
+</script>
